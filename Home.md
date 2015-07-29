@@ -1,8 +1,19 @@
+## Introduction
+
 When Yonca Teknoloji chose NodeJS as a preferred application development environment, we have observed that  [expressjs](http://expressjs.com/) is an excellent application framework, it provides a solid architecture and seamless flexibility, while it is preserving NodeJS's minimalist approach. Since we prefer rendering in client side, using AngularJS, we have concluded we do not expect any additional features from web framework.
 
 However while we were developing our NodeJS applications, we observed that we repeat disturbingly frequent. We reviewed our repetitive declarations and implementations and looked for ways to reduce them, that is how Basyt is born. As a definition;
 
  > **Basyt** is a NodeJS module designed to reduce repetitive implementation while developing [expressjs](http://expressjs.com/) based NodeJS JSON API server applications.
+
+## Requirements and Installation
+
+Basyt requires NodeJS Redis, MongoDB installed. Once you have these, install Basyt modules for your application using npm:
+
+```bash
+$ npm install basyt
+$ npm install basyt-mongodb-collection
+```
 
 ## Design
 
@@ -45,7 +56,7 @@ At the startup, Basyt application explores `entities` folder and initializes **e
 
 > An **entity** is a special controller with create, read, update, delete, list, query, count and other custom actions bound to a data set.
 
-Each file in `entities` folder is retireved as an entity module that exports an object containing entity configuration. With respect to entity configurations Basyt creates **entity controllers**; controllers bound to data storage methods. For each data storage type, Basyt needs collection modules inherited from [basyt-base-collection](https://github.com/ytlabs/basyt-base-collection). Currently only [MongoDB](http://www.mongodb.org) collection is available and it is the default storage type. Hence, if a Basyt application facilitates entities it should require [basyt-mongodb-collection](https://github.com/ytlabs/basyt-mongodb-collection).
+Each file in `entities` folder is retireved as an entity module that exports an object containing entity configuration. With respect to entity configurations Basyt creates **entities**; controllers bound to data storage methods. For each data storage type, Basyt needs collection modules inherited from [basyt-base-collection](https://github.com/ytlabs/basyt-base-collection). Currently only [MongoDB](http://www.mongodb.org) collection is available and it is the default storage type. Hence, if a Basyt application facilitates entities it should require [basyt-mongodb-collection](https://github.com/ytlabs/basyt-mongodb-collection).
 
 Any entity action can be disabled, its authorization level can be set. Interceptors (functions to be invoked before any action or all actions), hook methods (functions to be called before or after data access methods) can be defined in entity files.
 

@@ -125,7 +125,7 @@ GLOBAL.APP_CONFIG.basyt.enable_auth = true;
 
 It has no default value. You need to define authentication parameters if you wan to enable builtin user entitiy. This property requires an object value with following fields.
 
-#### basyt.auth.token
+#### basyt.auth.secret_key
 
 That is the string to be used to by jsonwebtoken to hash user data to generate token.
 

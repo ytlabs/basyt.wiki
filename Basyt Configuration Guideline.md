@@ -1,5 +1,3 @@
-# Basyt Configuration Guideline
-
 Basyt application configuration relies on global variable APP_CONFIG. Recommended way to setup an application is to have a `config.js` file at application root folder which declares APP_CONFIG global, and also exports the configuration object as a module. The minimal template for config.js is as follows:
 
 ```js

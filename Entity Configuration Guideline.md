@@ -52,13 +52,79 @@ It defines the default depth of relations to be read when aentity instance is **
   'delete_bulk': 'USER'
 }
 ```
+> Note: Useful if builtin user entity is enabled.
+
+It defines the authorization level to be required to access the corresponding action. By default, all actions has authorization level of 'USER'.
+
+```js
+  entity.auth_levels = {
+		'create': 'ADMIN',
+		'update': 'ADMIN',
+		'read': 'USER'
+	};
+```
 
 ## interceptors
 
+It defines the interceptors, functions to be invoked before the action, per action. Also there is a special property that _interceptors_ attribute may have, "all", for interceptors to be invoked before every action, including the custom actions, of the entity.
+
+Properties of _interceptors_ attribute may take either function or array of function values.
+
+These interceptors are exactly expressjs middleware functions. Hence their signature is as given in the example below for _query_ property.
+
+```js
+	entity.interceptors = {
+		all: [functionA, functionB],
+		update: functionC,
+		query: function(req, res, next) {
+			//req contains expressjs' request object
+			//res contains expressjs' response object
+			//next is the function to be called
+			//to pass to interceptor function
+			next();
+		}
+	}
+```
+
+Refer **Basyt Request Properties** and **Basyt Error Handling** for further information on implementing interceptors and actions.
+
 ## customActions
+
+It accepts Object with custom action configurations as properties. Custom action configuration is same with the Controller action configuration. Please refer **Controller Configuration Guideline**.
+
+```js
+	entity.customActions = {
+		summary: {
+			path: '/summary/:entity_id',
+			auth_level: 'USER',
+			action: function (req, res) {
+				//implementation
+				return res.json({success: true});
+			}
+		}
+	}
+```
 
 ## disable_(create|update|delete|query|list|count|search|create_bulk|update_bulk|delete_bulk)
 
+**default values:**
+
+* disable_create: `false`
+* disable_update: `false`
+* disable_delete: `false`
+* disable_query: `false`
+* disable_list: `false`
+* disable_count: `false`
+* disable_search: `false`
+* disable_create_bulk: `true`
+* disable_update_bulk: `true`
+* disable_delete_bulk: `true`
+
+It indicates corresponding action is disabled. Disabled action is not available in discovery and return HTTP status 404 when requested.
+
+```js
+  entity.disable_create_bulk = false;
+```
 
 ## Collection Properties
 
@@ -90,7 +156,7 @@ By default, event is published in channel `entity:{{entity name}}:{{object id}}`
 
 While defining event channel names you may use entity instance's attribute values in the name. A typical scenario is as follows;
 
-  * You have a `car` entity, with **owner_id** relation to `user` entity.
+  * You have a `car` entity, with _owner_id_ relation to `user` entity.
   * If you want to notify `user` on any update in its `car`s.
   * Then you need to add `"entity:car:{{obj.owner_id}}"` to event_channel property.
   * When your application is subscribed redis channel `"entity:car:123"` then it will receive events if user 123's cars are updated.
@@ -398,12 +464,12 @@ entity.collection.attributes = {
 			type: "relation",
 			entity: "link"
 		},
-		//many-to-one relation
+		//one-to-many relation
 		"group_ids": {
 			type: "array",
 			entity: "group"
 		},
-		//one-to-many relation
+		//many-to-one relation
 		"member_ids": {
 			type: "relation",
 			entity: "user",

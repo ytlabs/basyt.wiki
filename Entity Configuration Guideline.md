@@ -203,7 +203,7 @@ entity.collection.attributes = {
 
 ## Collection's Attribute Properties
 
-Properties can be grouped as structural and validation properties.
+Properties can be grouped as structural, relation, indexing and validation properties.
 
 ### Structural Properties
 
@@ -213,18 +213,18 @@ Properties can be grouped as structural and validation properties.
 
 It defines the type of the attribute. Available types are
 
-	* string
-	* integer
-	* decimal
-	* numeric, for strings containing only numbers. Different than integer since it may start with 0
-	* boolean
-	* email
-	* url
-	* datetime
-	* array
-	* object
-	* json, for strings that contain serialized JSON.
-	* relation
+* string
+* integer
+* decimal
+* numeric, for strings containing only numbers. Different than integer since it may start with 0
+* boolean
+* email
+* url
+* datetime
+* array
+* object
+* json, for strings that contain serialized JSON.
+* relation
 
 If attribute's type property is not defined, it is assumed to be string.
 
@@ -344,6 +344,8 @@ entity.collection.attributes = {
 		}
 }
 ```
+
+### Relation Properties
 
 #### entity
 
@@ -497,6 +499,8 @@ entity.collection.attributes = {
 }
 ```
 
+### Indexing Properties
+
 #### index
 
 **default:** `false`
@@ -523,6 +527,7 @@ entity.collection.attributes = {
 #### indexProps
 
 > Note 1: Useful only for index attributes
+
 > Note 2: It may not be supported by all data storage types
 
 It defines data storage type specific index properties object to be evaluated by collection.
@@ -545,6 +550,7 @@ entity.collection.attributes = {
 **default:** `false`
 
 > Note 1: Useful only for index attributes
+
 > Note 2: It may not be supported by all data storage types
 
 It indicates that attribute will be used as id attribute on queries.

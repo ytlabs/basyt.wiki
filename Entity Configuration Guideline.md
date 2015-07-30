@@ -13,23 +13,60 @@ module.exports = entity;
 
 Configuration above declares an entity without any defined attribute. Basyt will generate an entity with name of the file; and bind it to mongodb collection with name "collection_name". Of course this will not be a functional entity but will have create, read, delete, update, list, query, search and count actions.
 
-## Collection Properties
 
-Collection properties are simply properties related to data model.
-
-### collection.storage
+## storage
 
 **default:** `"mongodb"`
 
 It defines the data storage type. Currently only **mongodb** is available. For any data storage type, its module is required to be installed for application.
 
 ```js
-  entity.collection.storage = "mongodb";
+  entity.storage = "mongodb";
 ```
+
+## depth
+
+**default:** `2`
+
+It defines the default depth of relations to be read when aentity instance is **deep** read.
+
+```js
+  entity.depth = 2;
+```
+
+## auth_levels
+
+**default:**
+```js
+{
+	'read': 'USER',
+  'list': 'USER',
+  'count': 'USER',
+  'search': 'USER',
+  'update': 'USER',
+  'update_bulk': 'USER',
+  'query': 'USER',
+  'create': 'USER',
+  'create_bulk': 'USER',
+  'delete': 'USER',
+  'delete_bulk': 'USER'
+}
+```
+
+## interceptors
+
+## customActions
+
+## disable_(create|update|delete|query|list|count|search|create_bulk|update_bulk|delete_bulk)
+
+
+## Collection Properties
+
+Collection properties are simply properties related to data model.
 
 ### collection.name
 
-It is a required property, defining name of the table/collection name in the storage. Basyt does not control or prohibit two entities to use same table, but it is not throughly tested.
+It is a required property, defining name of the entity and also table/collection name in the storage.
 
 ```js
   entity.collection.name = "foo";
@@ -287,7 +324,7 @@ entity.collection.attributes = {
 
 #### default
 
-It defines the default value to be set to attribute on entity instance's creation.
+It defines the default value to be set to attribute on entity instance's creation. It may be a value or a function to be evaluated.
 
 > Note: `basyt-mongodb-collection` does not check if default value is valid or not. Also it does not control value after creation.
 
@@ -296,7 +333,7 @@ entity.collection.attributes = {
 		//example for default property
 		"field": {
 			type: "sting",
-			'default': "foo"
+			'default': function(){ return new Date(); }
 		}
 }
 ```
@@ -566,6 +603,26 @@ entity.collection.attributes = {
 			type: "string",
 			index: true,
 			primary: true
+		}
+}
+```
+
+#### idFunction
+
+> Note 1: Useful only for primary attributes
+
+It defines the function that transforms provided id value before used in data access actions.
+
+```js
+entity.collection.attributes = {
+		//example for primary property
+		"key": {
+			type: "string",
+			index: true,
+			primary: true,
+			idFunction: function(id) {
+				return "some_prefix_" + id;
+			}
 		}
 }
 ```

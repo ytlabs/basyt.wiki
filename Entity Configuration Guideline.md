@@ -29,7 +29,7 @@ It defines the data storage type. Currently only **mongodb** is available. For a
 
 ### collection.name
 
-It is a required field, defining name of the table/collection name in the storage. Basyt does not control or prohibit two entities to use same table, but it is not throughly tested.
+It is a required property, defining name of the table/collection name in the storage. Basyt does not control or prohibit two entities to use same table, but it is not throughly tested.
 
 ```js
   entity.collection.name = "foo";
@@ -39,7 +39,7 @@ It is a required field, defining name of the table/collection name in the storag
 
 **default:** `true`
 
-By default, if an entity instance with a field not defined in attribute list cannot be created, or a field not defined in attribute list cannot be set by updating an instance. If `strict` property is set to `false` then attribute list is not checked. It is a safety measure, consider disabling `strict` carefully.
+By default, if an entity instance with an attribute not defined in attribute list cannot be created, or an attribute not defined in attribute list cannot be set by updating an instance. If `strict` property is set to `false` then attribute list is not checked. It is a safety measure, consider disabling `strict` carefully.
 
 ```js
   entity.collection.strict = false;
@@ -64,7 +64,7 @@ If entity instance does not have property given in channel name template, it wil
   entity.collection.event_channels = ["entity:car:{{obj.owner_id}}", "entity:car:{{obj.service_id}}", "car:{{obj.id}}:alert"];
 ```
 
-Received event may contain two fields; **action** and **entity_id**. **action** may have values `create` , `update`, `delete`, `drop`. If action is affecting a single entity instance, then **entity_id** contains id of afected instance.
+Received event may contain two properties; **action** and **entity_id**. **action** may have values `create` , `update`, `delete`, `drop`. If action is affecting a single entity instance, then **entity_id** contains id of afected instance.
 
 ### collection.methods
 
@@ -84,7 +84,7 @@ entity.collection.methods.beforeCreate = function (entity) {
   };
 ```
 
-This method is called before an entity instance is created, i.e. entity collection's **create** method. `entity` argument contains validated data to be recorded to become entity instance. If id field is not explicitly given, it is undefined in that function.
+This method is called before an entity instance is created, i.e. entity collection's **create** method. `entity` argument contains validated data to be recorded to become entity instance. If id attribute is not explicitly given, it is undefined in that function.
 
 #### collection.methods.afterCreate
 
@@ -94,7 +94,7 @@ entity.collection.methods.afterCreate = function (model, entity) {
   };
 ```
 
-This method is called after an entity instance is created, after entity collection's **afterSave** method. `model` argument contains resulting entity instance, with id field. `entity` argument contains validated data to be recorded to become entity instance.
+This method is called after an entity instance is created, after entity collection's **afterSave** method. `model` argument contains resulting entity instance, with id attribute. `entity` argument contains validated data to be recorded to become entity instance.
 
 #### collection.methods.beforeUpdate
 
@@ -188,6 +188,451 @@ This method is called after an entity collection is queried, i.e. entity collect
 
 ### collection.attributes
 
-It defines list of attributes that entity has. Object with keys as attribute names and values as attribute properties is accepted as property value.
+It defines list of attributes that entity has. `attributes` property should be an Object. Each property of that object corresponds to an attribute of entity. These properties should have either a string value, indicating type of corresponding attribute or an object value defining properties of the corresponding attribute.
+
+```js
+entity.collection.attributes = {
+		//example for string notation
+		"field_one": "integer",
+		//example for object notation
+		"field_other": {
+			type: "integer"
+		}
+}
+```
 
 ## Collection's Attribute Properties
+
+Properties can be grouped as structural and validation properties.
+
+### Structural Properties
+
+#### type
+
+**default:** `"string"`
+
+It defines the type of the attribute. Available types are
+
+	* string
+	* integer
+	* decimal
+	* numeric, for strings containing only numbers. Different than integer since it may start with 0
+	* boolean
+	* email
+	* url
+	* datetime
+	* array
+	* object
+	* json, for strings that contain serialized JSON.
+	* relation
+
+If attribute's type property is not defined, it is assumed to be string.
+
+```js
+entity.collection.attributes = {
+		//example for type property
+		"field": {
+			type: "email"
+		}
+}
+```
+
+#### required
+
+**default:** `false`
+
+It indicates that attribute is required and entity instance cannot be created if it is undefined.
+
+```js
+entity.collection.attributes = {
+		//example for required property
+		"field": {
+			type: "email",
+			required: true
+		}
+}
+```
+
+#### readable
+
+**default:** `true`
+
+It indicates that attribute is included when entity instance is read and can be used in queries. If it is set to false, it will not be returned in read or query actions. Useful for special attributes to be protected, like tokens, passwords, keys. Note that if you define a attribute as NOT readable, you need to override default projection when you need to read this attribute using collection object.
+
+```js
+entity.collection.attributes = {
+		//example for readable property
+		"field": {
+			type: "sting",
+			readable: false
+		}
+}
+```
+
+#### writable
+
+**default:** `true`
+
+It indicates that attribute's value can be updated by create and update methods. If it is set to false, attribute value cannot be updated after entity instance is created.
+
+```js
+entity.collection.attributes = {
+		//example for writable property
+		"field": {
+			type: "sting",
+			writable: false
+		}
+}
+```
+
+#### default
+
+It defines the default value to be set to attribute on entity instance's creation.
+
+> Note: `basyt-mongodb-collection` does not check if default value is valid or not. Also it does not control value after creation.
+
+```js
+entity.collection.attributes = {
+		//example for default property
+		"field": {
+			type: "sting",
+			'default': "foo"
+		}
+}
+```
+
+#### fields
+
+> Note: Useful only for **object** type attributes
+
+It defines the property names allowed when object type attribute is set. If entity is not **strict** then it does not function.
+
+For the following implementation, _button_ attribute of the entity cannot have a property with name other than _foo_ and _bar_.
+
+```js
+entity.collection.attributes = {
+		//example for fields property
+		"button": {
+			type: "object",
+			fields: ["foo", "bar"]
+		}
+}
+```
+
+#### element
+
+> Note: Useful only for **array** type attributes
+
+It defines the type and validation for elements of array type attribute's value.
+
+For the following implementation, _stars_ attribute of the entity instance can only have strings as elements. _distances_ attribute of entity instance can only have decimal values between 1.5 and 15.5.
+
+```js
+entity.collection.attributes = {
+		//example for element property
+		"stars": {
+			type: "array",
+			element: "string"
+		},
+		"distances": {
+			type: "array",
+			element: {
+				type: "decimal",
+				min: 1.5,
+				max: 15.5
+			}
+		}
+}
+```
+
+#### entity
+
+> Note: Useful only for relation attributes
+
+It defines the entity to which attribute will establish relation. It implicitly makes type of attribute to **relation**. So once it is defined, defining type attribute is not necessary. On the other hand, to set up a many-to-one relation attribute type should be set to **array** explicitly.
+
+```js
+entity.collection.attributes = {
+		//example for entity property
+		//one-to-one relation
+		"link_id": {
+			type: "relation",
+			entity: "link"
+		},
+		//many-to-one relation
+		"group_ids": {
+			type: "array",
+			entity: "group"
+		},
+		//one-to-many relation
+		"member_ids": {
+			type: "relation",
+			entity: "user",
+			owner: "user",
+			role: "members",
+			foreign: "team_id"
+		}
+}
+```
+
+#### role
+
+**default:** `"{{entity}}_collection"`
+
+> Note: Useful only for relation attributes
+
+It defines the name of the attribute which will contain the entities when entity instance is **deep** read.
+
+For the following implementation, _stars_ attribute of the entity will have list of stars whose id's are recorded in star_ids attribute. Since _lone\_star\_id_ does not have **role** field, it will be mapped to _star\_collection_ attribute.
+
+> Note: `basyt-mongodb-collection` does not check if attribute name is occupied. If same name is defined as an attribute, it will be overwritten, if there are more then one relations for same collection without role property then last one will be available, previous ones will be overwritten.
+
+```js
+entity.collection.attributes = {
+		//example for role property
+		"star_ids": {
+			type: "array",
+			entity: "star",
+			role: "stars"
+		},
+		"lone_star_id": {
+			type: "relation",
+			entity: "star"
+		}
+}
+```
+
+#### foreign
+
+> Note: Useful only for relation attributes
+
+It defines the attribute of paired entity on which relation will be established. By default it is the id attribute of entity.
+
+For the following implementation, relation will be established
+
+```js
+entity.collection.attributes = {
+		//example for foreign property
+		"star_id": {
+			type: "relation",
+			entity: "star",
+			foreign: "code"
+		}
+}
+```
+
+#### owner
+
+> Note: Useful only for relation attributes
+
+It defines the entity that owns the relation information.
+
+For the following implementation, it is the user entity instances that has an attribute _team\_id_ and actually owns the relation. When _team_ instance is **deep** read, then all users having same _team\_id_ with _team_ instance's _id_ will be available in attribute _members_.
+
+```js
+entity.collection.name = "team";
+entity.collection.attributes = {
+		//example for owner property
+		"member_ids": {
+			type: "relation",
+			entity: "user",
+			owner: "user",
+			role: "members",
+			foreign: "team_id"
+		}
+}
+```
+
+#### visible
+
+**default:** true
+
+> Note: Useful only for relation attributes
+
+It indicates that relation will be read and set as attribute when entity instance is **deep** read.
+
+```js
+entity.collection.attributes = {
+		//example for visible property
+		"star_id": {
+			type: "relation",
+			entity: "star",
+			visible: false
+		}
+}
+```
+
+#### transfer
+
+**default:** `{}`
+
+> Note: Useful only for one-to-one relation attributes
+
+It defines the attribute values of the related entity that will be transferred to entity instance on creation.
+Attribute accepts an object whose keys are related entity's attribute names and values are origin entity's attribute names.
+
+For the following implementation, when _target_ instance is created, related _planet_ instance's _name_ and _distance_ attribute values will be transferred to _target_ instance's _planet_name_ and _distance_ attributes.
+
+> Note 1: Destination attributes should be available in attribute list if entity is *strict*.
+
+> Note 2: `basyt-mongodb-collection` does not check if attribute name is occupied. If same name is defined as an attribute, it will be overwritten, if there are more then one transfers with the same attribute name then last one will be saved, previous ones will be overwritten.
+
+> Note 3: `basyt-mongodb-collection` does not update the transferred attributes when source value is changed.
+
+```js
+entity.collection.name = "target";
+entity.collection.attributes = {
+		//example for transfer property
+		"planet_id": {
+			required: true,
+			type: "relation",
+			entity: "planet",
+			transfer: {
+				name: "planet_name",
+				distance: "distance"
+			}
+		},
+		"planet_name": "string",
+		"distance": "decimal"
+}
+```
+
+#### index
+
+**default:** `false`
+
+> Note: It may not be supported by all data storage types
+
+It indicated that attribute will be indexed.
+
+> Note: For `basyt-mongodb-collection` possible values are
+* If it is set to `false` then attribute is not indexed
+* If it is set to `-1` then attribute is indexed and sorted descending
+* If it is set to any value logically `true` and not `-1`, attribute is indexed and sorted default.
+
+```js
+entity.collection.attributes = {
+		//example for index property
+		"field": {
+			type: "string",
+			index: true
+		}
+}
+```
+
+#### indexProps
+
+> Note 1: Useful only for index attributes
+> Note 2: It may not be supported by all data storage types
+
+It defines data storage type specific index properties object to be evaluated by collection.
+
+```js
+entity.collection.attributes = {
+		//example for indexProps property
+		"field": {
+			type: "string",
+			index: true,
+			indexProps: {
+				expireAfterSeconds: 1440
+			}
+		}
+}
+```
+
+#### primary
+
+**default:** `false`
+
+> Note 1: Useful only for index attributes
+> Note 2: It may not be supported by all data storage types
+
+It indicates that attribute will be used as id attribute on queries.
+
+In MongoDB, automatic id attribute is named `_id` and even it is visible as string it is an BSON object. This needs a special treatment while doing queries. Considering that may be a common case to be handled for different data storage types, Basyt provides a mechanism to handle id attributes. `basyt-base-collection` injects a _validator_ for create, update and query operations that makes necessary transformation for id attribute.
+
+> Note: Basyt does not check this attribute's value for uniqueness, it is optional role for data storage collection and not implemented in `basyt-mongodb-collection`
+
+```js
+entity.collection.attributes = {
+		//example for primary property
+		"field": {
+			type: "string",
+			index: true,
+			primary: true
+		}
+}
+```
+
+#### search
+
+**default:** false
+
+> Note: It may not be supported by all data storage types
+
+It indicates that attribute will be indexed for text based search.
+
+> Note: For `basyt-mongodb-collection` possible values are
+* If it is set to `false` then attribute is not indexed for text based search
+* If it is set to a **number** then attribute is indexed for text based search and its search weight is set to value
+* If it is set to any value logically `true` and not a number, attribute is indexed for text based search and its search weight is set to 1.
+
+```js
+entity.collection.attributes = {
+		//example for primary property
+		"name": {
+			type: "string",
+			search: true
+		}
+}
+```
+
+### Validation Properties
+
+#### maxLength
+
+It defines maximum character length of the value that is valid.
+
+#### minLength
+
+It defines minimum character length of the value that is valid.
+
+#### contains
+
+It defines a string that value should contain to be valid.
+
+#### notContains
+
+It defines a string that value should NOT contain to be valid.
+
+#### in
+
+It defines an array of values that are valid.
+
+#### notIn
+
+It defines an array of values that are not valid.
+
+#### max
+
+It defines maximum numerical value that is valid.
+
+#### min
+
+It defines minimum numerical value that is valid.
+
+#### regex
+
+It defines a regular expression that value should match to be valid.
+
+#### notRegex
+
+It defines a regular expression that value should NOT match to be valid.
+
+#### after
+
+It defines the latest date for a datetime type attribute to be valid.
+
+#### before
+
+It defines the earliest date for a datetime type attribute to be valid.

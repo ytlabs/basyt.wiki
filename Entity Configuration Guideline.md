@@ -52,7 +52,7 @@ It defines the default depth of relations to be read when aentity instance is **
   'delete_bulk': 'USER'
 }
 ```
-> Note: Useful if builtin user entity is enabled.
+> Note: Useful if builtin user management is enabled.
 
 It defines the authorization level to be required to access the corresponding action. By default, all actions has authorization level of 'USER'.
 
@@ -86,11 +86,11 @@ These interceptors are exactly expressjs middleware functions. Hence their signa
 	}
 ```
 
-Refer [Basyt Request Properties](Request Properties) for further information on implementing interceptors and actions.
+Refer [Basyt Request Properties and Entity Actions](Request-Properties-and-Entity-Actions) for further information on implementing interceptors and actions.
 
 ## customActions
 
-It accepts Object with custom action configurations as properties. Custom action configuration is same with the Controller action configuration. Please refer [Controller Configuration Guideline](Controller Configuration Guideline).
+It accepts Object with custom action configurations as properties. Custom action configuration is same with the Controller action configuration. Please refer [Controller Configuration Guideline](Controller-Configuration-Guideline).
 
 ```js
 	entity.customActions = {
@@ -372,7 +372,7 @@ entity.collection.attributes = {
 }
 ```
 
-#### writable
+#### writeable
 
 **default:** `true`
 
@@ -383,7 +383,7 @@ entity.collection.attributes = {
 		//example for writable property
 		"field": {
 			type: "sting",
-			writable: false
+			writeable: false
 		}
 }
 ```

@@ -20,7 +20,7 @@ $ npm install basyt-mongodb-collection
 As stated above, Basyt is roughly an extension over [expressjs](http://expressjs.com/). Basyt features are commonly implemented as middlewares. Basyt features are explained briefly in following paragraphs.
 
 ### Authentication
-Basyt provides a user authentication mechanism based on [JSON Web Token](https://github.com/auth0/node-jsonwebtoken). That is mainly because Basyt is designed for API server applications and JWT authentication is more suitable for this subject.
+Basyt provides a user management mechanism based on [JSON Web Token](https://github.com/auth0/node-jsonwebtoken). That is mainly because Basyt is designed for API server applications and JWT authentication is more suitable for this subject.
 
 Basyt builtin user entity has roles attribute and Basyt provides role based authorization middleware methods using that attribute. Builtin user entity's password field is salted and hashed using [bcrypt](https://github.com/ncb000gt/node.bcrypt.js) module.
 
@@ -49,7 +49,7 @@ and
 
 Each file in `controllers` folder is retrieved as a controller module that exports an object containing action declarations. Each actions url path, authorization level, HTTP method, etc. are declared individually.
 
-Refer [Controller Configuration Guideline](Controller Configuration Guideline) for implementing controllers.
+Refer [Controller Configuration Guideline](Controller-Configuration-Guideline) for implementing controllers.
 
 
 ### Entities and Data Storage
@@ -62,7 +62,7 @@ Each file in `entities` folder is retireved as an entity module that exports an 
 
 Any entity action can be disabled, its authorization level can be set. Interceptors (functions to be invoked before any action or all actions), hook methods (functions to be called before or after data access methods) can be defined in entity files.
 
-Refer [Entity Configuration Guideline](Entity Configuration Guideline) for implementing controllers.
+Refer [Entity Configuration Guideline](Entity-Configuration-Guideline) for implementing controllers.
 
 ### Relation between Entities
 

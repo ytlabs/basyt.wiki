@@ -112,9 +112,9 @@ GLOBAL.APP_CONFIG.basyt.cors = {
 
 **default:** `false`
 
-It enables Basyt's builtin User entity and authentication. You need to configure auth property when you enable builtin user entity.
+It enables Basyt's builtin user management. You need to configure auth property when you enable builtin user management.
 
-> Note: Builtin user entity requires `basyt-mongodb-collection` and a mongodb setup.
+> Note: Builtin user management requires `basyt-mongodb-collection` and a mongodb setup.
 
 ```js
 GLOBAL.APP_CONFIG.basyt.enable_auth = true;
@@ -123,7 +123,7 @@ GLOBAL.APP_CONFIG.basyt.enable_auth = true;
 
 ### basyt.auth
 
-It has no default value. You need to define authentication parameters if you wan to enable builtin user entitiy. This property requires an object value with following fields.
+It has no default value. You need to define authentication parameters if you wan to enable builtin user management. This property requires an object value with following fields.
 
 #### basyt.auth.secret_key
 

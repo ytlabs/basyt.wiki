@@ -57,7 +57,7 @@ var interceptor = function(req, res, next) {
 
 > Caution: forgetting to call next function may cost long time, request fails to be responded when you did not return response and did not call next function. Be careful about it.
 
-Refer **Basyt Request Properties** and **Basyt Error Handling** for further information on implementing interceptors and actions.
+Refer [Basyt Request Properties](Request Properties) for further information on implementing interceptors and actions.
 
 ### action
 
@@ -71,4 +71,4 @@ var action = function(req, res, next) {
   return res.json({success: true});
 }
 ```
-Refer **Basyt Request Properties** and **Basyt Error Handling** for further information on implementing interceptors and actions.
+Refer [Basyt Request Properties](Request Properties) for further information on implementing interceptors and actions.

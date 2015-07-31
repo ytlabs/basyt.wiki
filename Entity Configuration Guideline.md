@@ -86,11 +86,11 @@ These interceptors are exactly expressjs middleware functions. Hence their signa
 	}
 ```
 
-Refer **Basyt Request Properties** and **Basyt Error Handling** for further information on implementing interceptors and actions.
+Refer [Basyt Request Properties](Request Properties) for further information on implementing interceptors and actions.
 
 ## customActions
 
-It accepts Object with custom action configurations as properties. Custom action configuration is same with the Controller action configuration. Please refer **Controller Configuration Guideline**.
+It accepts Object with custom action configurations as properties. Custom action configuration is same with the Controller action configuration. Please refer [Controller Configuration Guideline](Controller Configuration Guideline).
 
 ```js
 	entity.customActions = {

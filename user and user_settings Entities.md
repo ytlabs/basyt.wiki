@@ -65,6 +65,8 @@ GLOBAL.APP_CONFIG.basyt.auth.userExtraFields = {
 
 ## user Entity Actions
 
+Refer [Request Properties and Entity Actions](Request-Properties-and-Entity-Actions) for detail.
+
 create_bulk, update_bulk and delete_bulk actions are disabled for user entity. Authorization levels for user actions are given below
 
 * **create:** `"ADMIN"`
@@ -98,7 +100,7 @@ GLOBAL.APP_CONFIG.basyt.auth.userAPIInterceptors = {
 };
 ```
 
-Defined interceptors for `read` and `update` are called after **restrict user id** interceptor if it is not disabled.
+Defined interceptors for `read` and `update` are called after **restrict authorization** interceptor if it is not disabled.
 
 ---
 

@@ -64,6 +64,8 @@ Any entity action can be disabled, its authorization level can be set. Intercept
 
 Refer [Entity Configuration Guideline](Entity-Configuration-Guideline) for implementing controllers.
 
+Refer [Request Properties and Entity Actions](Request-Properties-and-Entity-Actions) for Entity Actions.
+
 ### Relation between Entities
 
 One-to-one, one-to-many, many-to-one relations can be defined between entities using relation attributes. Read action can be set to retrieve related entity records on desired relation depth. It is implemented on collection module level and can have different behaviors for different data storage types.

@@ -6,6 +6,7 @@ However while we were developing our NodeJS applications, we observed that we re
 
  > **Basyt** is a NodeJS module designed to reduce repetitive implementation while developing [expressjs](http://expressjs.com/) based NodeJS JSON API server applications.
 
+
 ## Requirements and Installation
 
 Basyt requires NodeJS Redis, MongoDB installed. Once you have these, install Basyt modules for your application using npm:
@@ -77,3 +78,7 @@ Entity configuration includes declaration of entity's attributes. Based on attib
 ### Entity Events
 
 Basyt uses [redis](http://redis.io) pubsub channels to publish Entity events. Data storage methods emit entity events. It is intended to be consumed by web socket handlers, to notify client side on any data update. However it can be consumed by any other application that is capable to connect redis server.
+
+## Why do we call it Basyt
+
+In Turkish basit means _simple_. That is the motivation: an extension over expressjs to make things simpler. Since our company's initials are YT, we decided to call the project _basyt_, simple web package from Yonca Teknoloji.

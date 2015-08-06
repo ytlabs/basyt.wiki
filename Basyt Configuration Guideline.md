@@ -138,7 +138,7 @@ Currenty only supported method is 'jwt'. It should be set explicitly.
 GLOBAL.APP_CONFIG.basyt.enable_auth = true;
 
 GLOBAL.APP_CONFIG.basyt.auth = {
-  token: 'your.secret.token',
+  secret_key: 'your.secret.key',
   method: 'jwt'
 };
 ```
@@ -189,7 +189,7 @@ GLOBAL.APP_CONFIG = {
       enable_auth: true,
       auth: {
         method: 'jwt',
-        token: 'very.secret.token'
+        secret_key: 'very.secret.key'
       },
       disable_discovery: false
     },

@@ -150,6 +150,8 @@ It is very similar to **query** action. The only difference is it accepts `reque
 
 It is very similar to **query** action. However it does not return instances but count of instances that matched query.
 
+If `request.query.q` is set to non-empty string, text based search count is given.
+
 If entity is read successfully, JSON object is returned with property `total` containing count of matched instances.
 
 #### create_bulk

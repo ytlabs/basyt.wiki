@@ -765,3 +765,7 @@ It defines the latest date for a datetime type attribute to be valid.
 #### before
 
 It defines the earliest date for a datetime type attribute to be valid.
+
+#### notNull
+
+It indicates attribute is not valid if its value is null.

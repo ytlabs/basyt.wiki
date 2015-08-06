@@ -126,10 +126,20 @@ Additional custom actions can be introduced by Basyt Configuration `basyt.auth.u
 
 ## user Entity Events
 
-Finally custom event channels for user entity can be defined by Basyt Configuration `basyt.auth.userEventChannels` property.
+Custom event channels for user entity can be defined by Basyt Configuration `basyt.auth.userEventChannels` property.
 
 ```js
 GLOBAL.APP_CONFIG.basyt.auth.userEventChannels = ["group:{{obj.group_id}}:user_update"];
+```
+
+## customizing JWT token fields
+
+Finally, attributes to be included in JWT token can be customized by Basyt Configuration `basyt.auth.userTokenFields` property.
+
+By default, `name`, `email`, `roles` attributes are selected.
+
+```js
+GLOBAL.APP_CONFIG.basyt.auth.userTokenFields = ["organization_id"];
 ```
 
 ## user_settings Entity

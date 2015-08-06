@@ -106,6 +106,10 @@ Query can be parameterized by URL Query String. Possible parameters are;
 * **deep:** Indicates that **deep read** request.
 * **limit:** Defines the maximum number of instances to be returned.
 * **skip:** Defines the number of instances to be skipped.
+* **sort:** Indicates sort is enabled. If set to true every parameter with "sort_" + <attribute name> is evaluated.
+* **sort_<attribute name>:** If sort is enabled
+  - `1` indicates list should be sort by <attribute name> ascending.
+  - `-1` indicates list should be sort by <attribute name> descending.
 
 If entity is read successfully, JSON object is returned with property `result` containing matched instances as object array.
 
@@ -124,6 +128,10 @@ Query can be parameterized by URL Query String. Possible parameters are;
 * **deep:** Indicates that **deep read** request.
 * **limit:** Defines the maximum number of instances to be returned.
 * **skip:** Defines the number of instances to be skipped.
+* **sort:** Indicates sort is enabled. If set to true every parameter with "sort_" + <attribute name> is evaluated.
+* **sort_<attribute name>:** If sort is enabled
+  - `1` indicates list should be sort by <attribute name> ascending.
+  - `-1` indicates list should be sort by <attribute name> descending.
 
 If entity is read successfully, JSON object is returned with property `result` containing matched instances as object array.
 
